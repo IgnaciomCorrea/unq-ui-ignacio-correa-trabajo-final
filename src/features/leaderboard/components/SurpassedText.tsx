@@ -1,5 +1,5 @@
+import { PointsText } from '../../../shared/components/PointsText.tsx'
 import type { SurpassedTextProps } from '../interfaces.ts'
-import { PointsText } from './PointsText.tsx'
 
 export function SurpassedText({ entry, isOwnScore }: SurpassedTextProps) {
   if (isOwnScore) {

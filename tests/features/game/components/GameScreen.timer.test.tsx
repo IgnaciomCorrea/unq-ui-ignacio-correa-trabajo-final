@@ -117,6 +117,28 @@ describe('GameScreen turn timer', () => {
     expect(getChainWords()).toEqual(['árbol', 'casa'])
   })
 
+  it.each([
+    {
+      words: ['casa'],
+      summary: 'Encadenaste 1 palabra y sumaste 4 puntos.',
+    },
+    {
+      words: ['casa', 'árbol'],
+      summary: 'Encadenaste 2 palabras y sumaste 9 puntos.',
+    },
+  ])(
+    'sums up the game in the end notice: $summary',
+    async ({ words, summary }) => {
+      mockDictionary(KNOWN_WORDS)
+      const { user } = await renderGameScreen()
+      await playAcceptedWords(user, words)
+
+      advanceSeconds(TURN_DURATION_SECONDS)
+
+      expect(screen.getByRole('alert')).toHaveTextContent(summary)
+    },
+  )
+
   it('offers to play again or go back home when the game is over', async () => {
     mockDictionary(KNOWN_WORDS)
     const { user, onExit, onPlayAgain } = await renderGameScreen()

@@ -70,7 +70,13 @@ export function GameScreen({
           nextLetter={game.nextLetter}
           onSubmitWord={game.submitWord}
         />
-        {isOver && <GameOverNotice ranking={ranking} />}
+        {isOver && (
+          <GameOverNotice
+            score={game.score}
+            wordCount={game.chain.length}
+            ranking={ranking}
+          />
+        )}
         {isOver && (
           <Button size="large" onClick={onPlayAgain}>
             Volver a jugar

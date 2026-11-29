@@ -137,6 +137,8 @@ export interface TurnMessageProps {
 }
 
 export interface GameOverNoticeProps {
+  score: number
+  wordCount: number
   ranking: RankingResult
 }
 

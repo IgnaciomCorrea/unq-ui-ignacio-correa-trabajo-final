@@ -1,7 +1,7 @@
+import { PointsText } from '../../../shared/components/PointsText.tsx'
 import { SINGLE_POINT } from '../../../shared/constants.ts'
 import { LEADERBOARD_SIZE } from '../constants.ts'
 import type { UnrankedMessageProps } from '../interfaces.ts'
-import { PointsText } from './PointsText.tsx'
 
 export function UnrankedMessage({ ranking }: UnrankedMessageProps) {
   const { pointsShort, lastEntry } = ranking

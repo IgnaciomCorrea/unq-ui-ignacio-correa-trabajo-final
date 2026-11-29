@@ -50,6 +50,15 @@ npm run dev
 
 La app queda disponible en la URL definida en `URL_LOCAL`. Con el ejemplo anterior, en http://localhost:8080.
 
+## Una palabra enviada justo antes de que termine el tiempo
+
+Cada turno dura 15 segundos. Una palabra enviada antes de que el reloj llegue a 0 se evalúa igual, aunque la API de palabras tarde en responder y el reloj llegue a 0 mientras tanto:
+
+- Si la palabra es válida, se suma a la cadena y el turno vuelve a 15 segundos.
+- Si no es válida, la partida termina.
+
+Mientras se espera esa respuesta, el reloj puede quedar en 0 un momento, con el mensaje "Buscando «…» en el diccionario…", antes de que la partida siga o termine. Así nadie pierde una palabra que escribió a tiempo por la demora de la red.
+
 ## Cómo correr los tests
 
 ```bash

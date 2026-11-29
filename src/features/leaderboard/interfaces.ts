@@ -76,10 +76,6 @@ export interface UnrankedMessageProps {
   ranking: UnrankedResult
 }
 
-export interface PointsTextProps {
-  points: number
-}
-
 export interface SurpassedTextProps {
   entry: LeaderboardEntry
   isOwnScore: boolean

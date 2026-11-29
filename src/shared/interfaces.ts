@@ -37,6 +37,10 @@ export interface FeedbackIconProps {
   tone: FeedbackTone
 }
 
+export interface PointsTextProps {
+  points: number
+}
+
 export interface BackHomeButtonProps {
   onClick: () => void
 }

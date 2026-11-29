@@ -1,9 +1,17 @@
-import { PROGRAMMATIC_FOCUS_TAB_INDEX } from '../../../shared/constants.ts'
+import { PointsText } from '../../../shared/components/PointsText.tsx'
+import {
+  PROGRAMMATIC_FOCUS_TAB_INDEX,
+  SINGLE_WORD_COUNT,
+} from '../../../shared/constants.ts'
 import { useFocusOnMount } from '../../../shared/hooks/useFocusOnMount.ts'
 import { RankingMessage } from '../../leaderboard/components/RankingMessage.tsx'
 import type { GameOverNoticeProps } from '../interfaces.ts'
 
-export function GameOverNotice({ ranking }: GameOverNoticeProps) {
+export function GameOverNotice({
+  score,
+  wordCount,
+  ranking,
+}: GameOverNoticeProps) {
   const noticeRef = useFocusOnMount<HTMLDivElement>()
 
   return (
@@ -15,6 +23,11 @@ export function GameOverNotice({ ranking }: GameOverNoticeProps) {
     >
       <p className="text-lg font-bold text-primary-text">
         ¡Se acabó el tiempo! La partida terminó.
+      </p>
+      <p className="text-lg font-semibold text-foreground">
+        Encadenaste {wordCount}{' '}
+        {wordCount === SINGLE_WORD_COUNT ? 'palabra' : 'palabras'} y sumaste{' '}
+        <PointsText points={score} />.
       </p>
       <RankingMessage ranking={ranking} />
     </div>
