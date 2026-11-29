@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { GameScreen } from './features/game/components/GameScreen.tsx'
 import { FIRST_GAME_ROUND, GAME_ROUND_STEP } from './features/game/constants.ts'
 import { HomeScreen } from './features/home/components/HomeScreen.tsx'
-import { PLACEHOLDER_ENTRIES } from './features/leaderboard/placeholderEntries.ts'
+import { useLeaderboard } from './features/leaderboard/hooks/useLeaderboard.ts'
 import { useScreenNavigation } from './features/navigation/hooks/useScreenNavigation.ts'
 import { PlayerNameScreen } from './features/player/components/PlayerNameScreen.tsx'
 import { RulesScreen } from './features/rules/components/RulesScreen.tsx'
@@ -12,6 +12,7 @@ export function App() {
     useScreenNavigation()
   const [playerName, setPlayerName] = useState('')
   const [gameRound, setGameRound] = useState(FIRST_GAME_ROUND)
+  const leaderboard = useLeaderboard()
 
   function handleStartGame(name: string) {
     setPlayerName(name)
@@ -26,7 +27,7 @@ export function App() {
     case 'home':
       return (
         <HomeScreen
-          leaderboardEntries={PLACEHOLDER_ENTRIES}
+          leaderboardEntries={leaderboard.entries}
           onStartGame={showPlayerName}
           onShowRules={showRules}
         />
@@ -45,6 +46,8 @@ export function App() {
         <GameScreen
           key={gameRound}
           playerName={playerName}
+          leaderboardEntries={leaderboard.entries}
+          onGameOver={leaderboard.recordScore}
           onExit={showHome}
           onPlayAgain={handlePlayAgain}
         />

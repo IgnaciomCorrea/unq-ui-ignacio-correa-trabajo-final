@@ -7,6 +7,11 @@ import type {
 } from 'react'
 import type { TileTone } from '../../shared/types.ts'
 import type {
+  GameResult,
+  LeaderboardEntry,
+} from '../leaderboard/interfaces.ts'
+import type { RankingResult } from '../leaderboard/types.ts'
+import type {
   DictionaryResult,
   GameStatus,
   RejectionReason,
@@ -78,6 +83,8 @@ export interface WordFormState {
 
 export interface GameScreenProps {
   playerName: string
+  leaderboardEntries: readonly LeaderboardEntry[]
+  onGameOver: (result: GameResult) => void
   onExit: () => void
   onPlayAgain: () => void
 }
@@ -127,6 +134,10 @@ export interface TurnMessageProps {
   pendingWord: string | undefined
   feedback: WordFeedback | undefined
   nextLetter: string | undefined
+}
+
+export interface GameOverNoticeProps {
+  ranking: RankingResult
 }
 
 export interface RejectionTextProps {

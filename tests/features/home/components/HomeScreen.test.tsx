@@ -1,9 +1,9 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+import { HomeScreen } from '../../../../src/features/home/components/HomeScreen.tsx'
 import { LEADERBOARD_SIZE } from '../../../../src/features/leaderboard/constants.ts'
 import type { LeaderboardEntry } from '../../../../src/features/leaderboard/interfaces.ts'
-import { HomeScreen } from '../../../../src/features/home/components/HomeScreen.tsx'
 
 const ENTRIES: LeaderboardEntry[] = [
   { id: 'first', playerName: 'Nacho', score: 40, wordCount: 8 },

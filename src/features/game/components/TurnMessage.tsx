@@ -1,7 +1,6 @@
 import { FeedbackMessage } from '../../../shared/components/FeedbackMessage.tsx'
-import { SINGLE_POINT } from '../constants.ts'
+import { SINGLE_POINT } from '../../../shared/constants.ts'
 import type { TurnMessageProps } from '../interfaces.ts'
-import { GameOverNotice } from './GameOverNotice.tsx'
 import { RejectionText } from './RejectionText.tsx'
 
 export function TurnMessage({
@@ -11,7 +10,7 @@ export function TurnMessage({
   nextLetter,
 }: TurnMessageProps) {
   if (isOver) {
-    return <GameOverNotice />
+    return null
   }
 
   if (pendingWord !== undefined) {

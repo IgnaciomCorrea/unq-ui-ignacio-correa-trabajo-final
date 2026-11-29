@@ -16,6 +16,14 @@ export const LAST_ITEM_INDEX = -1
 
 export const FIRST_POSITION = 1
 
+export const NOT_FOUND_INDEX = -1
+
+export const SINGLE_POINT = 1
+
+export const SINGLE_WORD_COUNT = 1
+
+export const SPANISH_LOCALE = 'es'
+
 export const PROGRAMMATIC_FOCUS_TAB_INDEX = -1
 
 export const KEYBOARD_FOCUS_TAB_INDEX = 0

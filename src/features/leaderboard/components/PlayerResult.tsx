@@ -1,4 +1,4 @@
-import { SINGLE_WORD_COUNT } from '../constants.ts'
+import { SINGLE_WORD_COUNT } from '../../../shared/constants.ts'
 import type { PlayerResultProps } from '../interfaces.ts'
 
 export function PlayerResult({ entry }: PlayerResultProps) {

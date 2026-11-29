@@ -2,10 +2,13 @@ import { act, render, screen, within } from '@testing-library/react'
 import userEvent, { type UserEvent } from '@testing-library/user-event'
 import { vi } from 'vitest'
 import { MS_PER_SECOND } from '../../src/features/game/constants.ts'
+import { EXAMPLE_ENTRIES } from '../../src/features/leaderboard/constants.ts'
+import type { LeaderboardEntry } from '../../src/features/leaderboard/interfaces.ts'
 import type { RenderedGameScreen } from './interfaces.ts'
 
 export async function renderGameScreen(
   playerName = 'Nacho',
+  leaderboardEntries: readonly LeaderboardEntry[] = EXAMPLE_ENTRIES,
 ): Promise<RenderedGameScreen> {
   vi.resetModules()
   const { GameScreen } = await import(
@@ -13,17 +16,20 @@ export async function renderGameScreen(
   )
   const onExit = vi.fn()
   const onPlayAgain = vi.fn()
+  const onGameOver = vi.fn()
   const user = userEvent.setup()
 
   render(
     <GameScreen
       playerName={playerName}
+      leaderboardEntries={leaderboardEntries}
+      onGameOver={onGameOver}
       onExit={onExit}
       onPlayAgain={onPlayAgain}
     />,
   )
 
-  return { user, onExit, onPlayAgain }
+  return { user, onExit, onPlayAgain, onGameOver }
 }
 
 export function getWordInput(): HTMLElement {

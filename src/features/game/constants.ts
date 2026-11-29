@@ -22,10 +22,6 @@ export const TIMER_TICK_MS = 250
 
 export const POINTS_PER_LETTER = 1
 
-export const SINGLE_POINT = 1
-
-export const SINGLE_WORD_COUNT = 1
-
 export const RECENT_WORDS_COUNT = 5
 
 export const FEEDBACK_ID_STEP = 1
@@ -33,8 +29,6 @@ export const FEEDBACK_ID_STEP = 1
 export const INITIAL_FEEDBACK_COUNT = 0
 
 export const FULL_PROGRESS = 1
-
-export const SPANISH_LOCALE = 'es'
 
 export const WORD_PATTERN = /^[a-záéíóúüñ]+$/u
 

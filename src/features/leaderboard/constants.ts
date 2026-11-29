@@ -1,15 +1,23 @@
 import { indexToPosition } from '../../shared/utils.ts'
-import type { MedalStyle } from './interfaces.ts'
+import type { LeaderboardEntry, MedalStyle } from './interfaces.ts'
 import type { MedalKind } from './types.ts'
 
 export const LEADERBOARD_SIZE = 10
+
+export const MIN_SCORE_LEAD = 1
+
+export const EXAMPLE_ENTRIES: readonly LeaderboardEntry[] = [
+  { id: 'example-nacho', playerName: 'Nacho', score: 25, wordCount: 5 },
+  { id: 'example-tincho', playerName: 'Tincho', score: 19, wordCount: 4 },
+  { id: 'example-manuel', playerName: 'Manuel', score: 14, wordCount: 3 },
+  { id: 'example-herny', playerName: 'Herny', score: 9, wordCount: 2 },
+  { id: 'example-ser', playerName: 'Ser', score: 4, wordCount: 1 },
+]
 
 export const LEADERBOARD_POSITIONS = Array.from(
   { length: LEADERBOARD_SIZE },
   (_, index) => indexToPosition(index),
 )
-
-export const SINGLE_WORD_COUNT = 1
 
 export const PODIUM_MEDALS: readonly MedalKind[] = ['gold', 'silver', 'bronze']
 

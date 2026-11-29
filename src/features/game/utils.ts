@@ -1,4 +1,4 @@
-import { FIRST_INDEX } from '../../shared/constants.ts'
+import { FIRST_INDEX, SPANISH_LOCALE } from '../../shared/constants.ts'
 import { getLastItem } from '../../shared/utils.ts'
 import {
   ACCENT_FOLDS,
@@ -9,7 +9,6 @@ import {
   NO_TIME_LEFT,
   POINTS_PER_LETTER,
   RECENT_WORDS_COUNT,
-  SPANISH_LOCALE,
   TIMER_RING,
   WORD_PATTERN,
 } from './constants.ts'

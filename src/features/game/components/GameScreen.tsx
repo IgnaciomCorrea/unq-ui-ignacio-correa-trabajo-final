@@ -2,11 +2,13 @@ import { BackHomeButton } from '../../../shared/components/BackHomeButton.tsx'
 import { Button } from '../../../shared/components/Button.tsx'
 import { PlayIcon } from '../../../shared/components/PlayIcon.tsx'
 import { useFocusOnMount } from '../../../shared/hooks/useFocusOnMount.ts'
+import { useGameRanking } from '../../leaderboard/hooks/useGameRanking.ts'
 import { useAbandonGame } from '../hooks/useAbandonGame.ts'
 import { useGame } from '../hooks/useGame.ts'
 import type { GameScreenProps } from '../interfaces.ts'
 import { AbandonGameButton } from './AbandonGameButton.tsx'
 import { GameHeader } from './GameHeader.tsx'
+import { GameOverNotice } from './GameOverNotice.tsx'
 import { NextLetterHint } from './NextLetterHint.tsx'
 import { TurnTimer } from './TurnTimer.tsx'
 import { WordChain } from './WordChain.tsx'
@@ -14,6 +16,8 @@ import { WordForm } from './WordForm.tsx'
 
 export function GameScreen({
   playerName,
+  leaderboardEntries,
+  onGameOver,
   onExit,
   onPlayAgain,
 }: GameScreenProps) {
@@ -22,6 +26,12 @@ export function GameScreen({
   const isOver = game.status === 'over'
   const wordInputRef = useFocusOnMount<HTMLInputElement>()
   const abandonGame = useAbandonGame(isPlaying, onExit, wordInputRef)
+  const ranking = useGameRanking({
+    result: { playerName, score: game.score, wordCount: game.chain.length },
+    isOver,
+    leaderboardEntries,
+    onGameOver,
+  })
 
   function focusWordInput() {
     wordInputRef.current?.focus()
@@ -60,6 +70,7 @@ export function GameScreen({
           nextLetter={game.nextLetter}
           onSubmitWord={game.submitWord}
         />
+        {isOver && <GameOverNotice ranking={ranking} />}
         {isOver && (
           <Button size="large" onClick={onPlayAgain}>
             Volver a jugar

@@ -1,6 +1,6 @@
 import { ArrowIcon } from '../../../shared/components/ArrowIcon.tsx'
+import { SINGLE_WORD_COUNT } from '../../../shared/constants.ts'
 import { isFirstIndex, isLastIndex } from '../../../shared/utils.ts'
-import { SINGLE_WORD_COUNT } from '../constants.ts'
 import type { RecentChainProps } from '../interfaces.ts'
 import { countHiddenWords, getRecentWords, hasHiddenWords } from '../utils.ts'
 import { ChainWord } from './ChainWord.tsx'

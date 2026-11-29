@@ -1,7 +1,11 @@
-import { render, screen, within } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent, { type UserEvent } from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { TURN_DURATION_SECONDS } from '../src/features/game/constants.ts'
+import {
+  EXAMPLE_ENTRIES,
+  LEADERBOARD_SIZE,
+} from '../src/features/leaderboard/constants.ts'
 import { mockDictionary } from './helpers/dictionary.ts'
 import {
   advanceSeconds,
@@ -31,6 +35,12 @@ function getHomeTitle(): HTMLElement {
   })
 }
 
+function getLeaderboardSlots(): HTMLElement[] {
+  return within(
+    screen.getByRole('region', { name: 'Mejores puntajes' }),
+  ).getAllByRole('listitem')
+}
+
 async function startGameAs(user: UserEvent, playerName: string) {
   await user.click(screen.getByRole('button', { name: 'Iniciar juego' }))
   await user.type(
@@ -40,6 +50,17 @@ async function startGameAs(user: UserEvent, playerName: string) {
 }
 
 describe('App', () => {
+  it('starts the ranking with the example scores', async () => {
+    await renderApp()
+    const [firstPlace] = getLeaderboardSlots()
+
+    expect(firstPlace).toHaveTextContent('Nacho')
+    expect(firstPlace).toHaveTextContent('25')
+    expect(screen.getAllByText('Puesto libre')).toHaveLength(
+      LEADERBOARD_SIZE - EXAMPLE_ENTRIES.length,
+    )
+  })
+
   it('plays a whole game from the home screen', async () => {
     fakeClock()
     mockDictionary(KNOWN_WORDS)
@@ -47,9 +68,9 @@ describe('App', () => {
 
     expect(getHomeTitle()).toHaveFocus()
 
-    await startGameAs(user, 'Nacho')
+    await startGameAs(user, 'Lucía')
 
-    expect(screen.getByText('Nacho')).toBeInTheDocument()
+    expect(screen.getByText('Lucía')).toBeInTheDocument()
     expect(getWordInput()).toHaveFocus()
 
     await playAcceptedWords(user, ['casa', 'árbol'])
@@ -64,6 +85,54 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Volver al inicio' }))
 
     expect(getHomeTitle()).toBeInTheDocument()
+
+    const fifthPlace = getLeaderboardSlots()[4]
+
+    expect(fifthPlace).toHaveTextContent('Lucía')
+    expect(fifthPlace).toHaveTextContent('2 palabras')
+    expect(fifthPlace).toHaveTextContent('9')
+  })
+
+  it('keeps every game of the same player in the ranking', async () => {
+    fakeClock()
+    mockDictionary(KNOWN_WORDS)
+    const user = await renderApp()
+    await startGameAs(user, 'Lucía')
+    await playAcceptedWords(user, ['casa', 'árbol'])
+    advanceSeconds(TURN_DURATION_SECONDS)
+
+    await user.click(screen.getByRole('button', { name: 'Volver a jugar' }))
+    await playAcceptedWords(user, ['casa'])
+    advanceSeconds(TURN_DURATION_SECONDS)
+
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Quedaste en el puesto 7 de los mejores puntajes.',
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Volver al inicio' }))
+    const slots = getLeaderboardSlots()
+
+    expect(slots[4]).toHaveTextContent('Lucía')
+    expect(slots[4]).toHaveTextContent('9')
+    expect(slots[6]).toHaveTextContent('Lucía')
+    expect(slots[6]).toHaveTextContent('4')
+  })
+
+  it('forgets the scores when the app is opened again', async () => {
+    fakeClock()
+    mockDictionary(KNOWN_WORDS)
+    const user = await renderApp()
+    await startGameAs(user, 'Lucía')
+    await playAcceptedWords(user, ['casa'])
+    advanceSeconds(TURN_DURATION_SECONDS)
+
+    cleanup()
+    await renderApp()
+
+    expect(screen.queryByText('Lucía')).not.toBeInTheDocument()
+    expect(screen.getAllByText('Puesto libre')).toHaveLength(
+      LEADERBOARD_SIZE - EXAMPLE_ENTRIES.length,
+    )
   })
 
   it('goes from the rules to the name screen', async () => {
@@ -88,13 +157,13 @@ describe('App', () => {
     fakeClock()
     mockDictionary(KNOWN_WORDS)
     const user = await renderApp()
-    await startGameAs(user, 'Nacho')
+    await startGameAs(user, 'Lucía')
     await playAcceptedWords(user, ['casa'])
     advanceSeconds(TURN_DURATION_SECONDS)
 
     await user.click(screen.getByRole('button', { name: 'Volver a jugar' }))
 
-    expect(screen.getByText('Nacho')).toBeInTheDocument()
+    expect(screen.getByText('Lucía')).toBeInTheDocument()
     expect(getStatValue('Puntaje')).toBe(0)
     expect(getStatValue('Palabras')).toBe(0)
     expect(getChainWords()).toEqual([])
@@ -112,7 +181,7 @@ describe('App', () => {
   it('asks for the name from scratch after leaving the name screen', async () => {
     const user = await renderApp()
     await user.click(screen.getByRole('button', { name: 'Iniciar juego' }))
-    await user.type(screen.getByRole('textbox', { name: 'Tu nombre' }), 'Nacho')
+    await user.type(screen.getByRole('textbox', { name: 'Tu nombre' }), 'Lucía')
 
     await user.click(screen.getByRole('button', { name: 'Volver al inicio' }))
     await user.click(screen.getByRole('button', { name: 'Iniciar juego' }))
@@ -123,7 +192,7 @@ describe('App', () => {
   it('goes back home after confirming to abandon the game', async () => {
     mockDictionary(KNOWN_WORDS)
     const user = await renderApp()
-    await startGameAs(user, 'Nacho')
+    await startGameAs(user, 'Lucía')
     await playAcceptedWords(user, ['casa'])
 
     await user.click(screen.getByRole('button', { name: 'Abandonar partida' }))
