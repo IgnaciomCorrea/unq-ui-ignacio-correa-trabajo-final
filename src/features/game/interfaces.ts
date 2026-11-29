@@ -5,6 +5,7 @@ import type {
   ReactNode,
   RefObject,
 } from 'react'
+import type { TileTone } from '../../shared/types.ts'
 import type {
   DictionaryResult,
   GameStatus,
@@ -95,6 +96,7 @@ export interface GameHeaderProps {
 export interface GameStatProps {
   label: string
   value: number
+  tone: TileTone
   children?: ReactNode
 }
 
@@ -134,6 +136,22 @@ export interface RejectionTextProps {
 
 export interface WordChainProps {
   words: readonly string[]
+  isOver: boolean
+  onFullChainToggle: () => void
+}
+
+export interface RecentChainProps {
+  words: readonly string[]
+}
+
+export interface FullChainProps {
+  id: string
+  words: readonly string[]
+}
+
+export interface ChainEntry {
+  word: string
+  index: number
 }
 
 export interface ChainWordProps {

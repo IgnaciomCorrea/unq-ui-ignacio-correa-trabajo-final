@@ -53,12 +53,24 @@ export function getStatValue(label: string): number {
   return Number(value?.textContent)
 }
 
+function readAccessibleText(element: Element): string {
+  const copy = element.cloneNode(true)
+
+  if (!(copy instanceof Element)) {
+    return ''
+  }
+
+  copy
+    .querySelectorAll('[aria-hidden="true"]')
+    .forEach((hidden) => hidden.remove())
+
+  return copy.textContent ?? ''
+}
+
 export function getChainWords(): string[] {
   const chain = screen.getByRole('region', { name: 'Tu cadena' })
 
-  return within(chain)
-    .queryAllByRole('listitem')
-    .map((item) => item.textContent ?? '')
+  return within(chain).queryAllByRole('listitem').map(readAccessibleText)
 }
 
 export function getNextLetterHint(): HTMLElement {

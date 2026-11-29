@@ -8,10 +8,12 @@ import {
   MS_PER_SECOND,
   NO_TIME_LEFT,
   POINTS_PER_LETTER,
+  RECENT_WORDS_COUNT,
   SPANISH_LOCALE,
   TIMER_RING,
   WORD_PATTERN,
 } from './constants.ts'
+import type { ChainEntry } from './interfaces.ts'
 import type { LocalRejectionReason } from './types.ts'
 
 export function countLetters(word: string): number {
@@ -119,4 +121,20 @@ export function getTimerDashOffset(
   totalSeconds: number,
 ): number {
   return TIMER_RING.circumference * (FULL_PROGRESS - remainingSeconds / totalSeconds)
+}
+
+export function getRecentWords(chain: readonly string[]): readonly string[] {
+  return chain.slice(-RECENT_WORDS_COUNT)
+}
+
+export function countHiddenWords(chain: readonly string[]): number {
+  return Math.max(chain.length - RECENT_WORDS_COUNT, 0)
+}
+
+export function hasHiddenWords(chain: readonly string[]): boolean {
+  return chain.length > RECENT_WORDS_COUNT
+}
+
+export function listNewestFirst(chain: readonly string[]): ChainEntry[] {
+  return chain.map((word, index) => ({ word, index })).toReversed()
 }

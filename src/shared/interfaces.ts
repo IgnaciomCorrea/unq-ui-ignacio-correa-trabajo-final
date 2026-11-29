@@ -1,6 +1,7 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react'
 import type {
   ArrowDirection,
+  ChevronDirection,
   ButtonSize,
   ButtonVariant,
   FeedbackTone,
@@ -15,6 +16,10 @@ export interface ButtonProps
 
 export interface ArrowIconProps {
   direction: ArrowDirection
+}
+
+export interface ChevronIconProps {
+  direction: ChevronDirection
 }
 
 export interface LetterTile {

@@ -114,7 +114,7 @@ describe('GameScreen turn timer', () => {
 
     expect(getStatValue('Puntaje')).toBe(9)
     expect(getStatValue('Palabras')).toBe(2)
-    expect(getChainWords()).toEqual(['casa', 'árbol'])
+    expect(getChainWords()).toEqual(['árbol', 'casa'])
   })
 
   it('offers to play again or go back home when the game is over', async () => {

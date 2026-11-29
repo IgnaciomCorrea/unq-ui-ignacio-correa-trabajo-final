@@ -69,6 +69,14 @@ describe('HomeScreen', () => {
     expect(screen.queryByText(/medalla de bronce/)).not.toBeInTheDocument()
   })
 
+  it('shows who built the game at the bottom', () => {
+    renderHomeScreen()
+
+    expect(screen.getByRole('contentinfo')).toHaveTextContent(
+      'Construido por Ignacio Correa',
+    )
+  })
+
   it('opens the game and the rules', async () => {
     const { user, onStartGame, onShowRules } = renderHomeScreen()
 

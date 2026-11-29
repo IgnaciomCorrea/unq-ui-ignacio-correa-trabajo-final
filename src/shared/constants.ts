@@ -3,6 +3,7 @@ import type {
   ArrowDirection,
   ButtonSize,
   ButtonVariant,
+  ChevronDirection,
   FeedbackTone,
   TileTone,
 } from './types.ts'
@@ -17,8 +18,10 @@ export const FIRST_POSITION = 1
 
 export const PROGRAMMATIC_FOCUS_TAB_INDEX = -1
 
+export const KEYBOARD_FOCUS_TAB_INDEX = 0
+
 export const BUTTON_BASE_CLASSES =
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl font-bold transition duration-150 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none'
+  'inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-2xl font-bold transition duration-150 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none'
 
 export const BUTTON_SIZE_CLASSES: Record<ButtonSize, string> = {
   compact: 'min-h-11 px-4 text-base',
@@ -26,12 +29,13 @@ export const BUTTON_SIZE_CLASSES: Record<ButtonSize, string> = {
   large: 'min-h-16 px-6 text-lg uppercase sm:px-8 sm:text-xl',
 }
 
-const PRESSABLE_CLASSES = 'active:translate-y-(--edge-depth) active:shadow-none'
+const PRESSABLE_CLASSES =
+  'hover:-translate-y-(--hover-lift) active:translate-y-(--edge-depth) active:shadow-none'
 
 export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary: `bg-primary text-primary-foreground edge-primary hover:bg-primary-hover ${PRESSABLE_CLASSES}`,
-  secondary: `border-2 border-border-strong bg-surface text-primary-text edge-neutral hover:bg-surface-hover ${PRESSABLE_CLASSES}`,
-  ghost: 'text-muted hover:bg-surface-hover hover:text-foreground',
+  secondary: `border-2 border-border-strong bg-surface text-primary-text edge-neutral hover:border-primary hover:bg-surface-hover ${PRESSABLE_CLASSES}`,
+  ghost: 'text-muted hover:bg-ghost-hover hover:text-foreground',
 }
 
 export const TEXT_INPUT_CLASSES =
@@ -49,6 +53,11 @@ export const ICON_STROKE_WIDTH = 2.5
 export const ARROW_PATHS: Record<ArrowDirection, string> = {
   left: 'M19 12H5m6-6-6 6 6 6',
   right: 'M5 12h14m-6-6 6 6-6 6',
+}
+
+export const CHEVRON_PATHS: Record<ChevronDirection, string> = {
+  up: 'm6 15 6-6 6 6',
+  down: 'm6 9 6 6 6-6',
 }
 
 export const PLAY_PATH = 'M8 5.5v13l10-6.5z'

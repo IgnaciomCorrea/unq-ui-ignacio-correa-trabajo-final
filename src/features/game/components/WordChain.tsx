@@ -1,38 +1,59 @@
-import { useId } from 'react'
-import { ArrowIcon } from '../../../shared/components/ArrowIcon.tsx'
-import { isFirstIndex, isLastIndex } from '../../../shared/utils.ts'
+import { useId, useState } from 'react'
+import { Button } from '../../../shared/components/Button.tsx'
+import { ChevronIcon } from '../../../shared/components/ChevronIcon.tsx'
+import { GAME_CARD_CLASSES } from '../constants.ts'
 import type { WordChainProps } from '../interfaces.ts'
-import { ChainWord } from './ChainWord.tsx'
+import { hasHiddenWords } from '../utils.ts'
+import { FullChain } from './FullChain.tsx'
+import { RecentChain } from './RecentChain.tsx'
 
-export function WordChain({ words }: WordChainProps) {
+export function WordChain({
+  words,
+  isOver,
+  onFullChainToggle,
+}: WordChainProps) {
   const titleId = useId()
+  const fullChainId = useId()
+  const [isExpanded, setIsExpanded] = useState(false)
+  const hasWords = words.length > 0
+  const showsFullChain = isOver || isExpanded
+  const canToggle = !isOver && hasHiddenWords(words)
+
+  function handleToggle() {
+    setIsExpanded((wasExpanded) => !wasExpanded)
+    onFullChainToggle()
+  }
 
   return (
-    <section aria-labelledby={titleId} className="flex flex-col gap-3">
-      <h2 id={titleId} className="text-lg font-bold">
+    <section
+      aria-labelledby={titleId}
+      className={`flex flex-col gap-4 ${GAME_CARD_CLASSES}`}
+    >
+      <h2 id={titleId} className="text-xl font-bold">
         Tu cadena
       </h2>
-      {words.length === 0 ? (
+      {!hasWords && (
         <p className="text-muted">
           Acá vas a ver las palabras que vayas encadenando.
         </p>
-      ) : (
-        <ol className="flex flex-wrap items-center gap-x-2 gap-y-3">
-          {words.map((word, index) => (
-            <li key={word} className="flex items-center gap-2">
-              {!isFirstIndex(index) && (
-                <span className="text-muted">
-                  <ArrowIcon direction="right" />
-                </span>
-              )}
-              <ChainWord
-                word={word}
-                isFirst={isFirstIndex(index)}
-                isNewest={isLastIndex(index, words.length)}
-              />
-            </li>
-          ))}
-        </ol>
+      )}
+      {hasWords && showsFullChain && (
+        <FullChain id={fullChainId} words={words} />
+      )}
+      {hasWords && !showsFullChain && <RecentChain words={words} />}
+      {canToggle && (
+        <div>
+          <Button
+            variant="secondary"
+            size="compact"
+            aria-expanded={isExpanded}
+            aria-controls={isExpanded ? fullChainId : undefined}
+            onClick={handleToggle}
+          >
+            {isExpanded ? 'Ver menos' : `Ver las ${words.length} palabras`}
+            <ChevronIcon direction={isExpanded ? 'up' : 'down'} />
+          </Button>
+        </div>
       )}
     </section>
   )

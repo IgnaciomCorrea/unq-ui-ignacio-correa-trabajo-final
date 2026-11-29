@@ -24,6 +24,10 @@ export const POINTS_PER_LETTER = 1
 
 export const SINGLE_POINT = 1
 
+export const SINGLE_WORD_COUNT = 1
+
+export const RECENT_WORDS_COUNT = 5
+
 export const FEEDBACK_ID_STEP = 1
 
 export const INITIAL_FEEDBACK_COUNT = 0
@@ -89,6 +93,14 @@ export const ABANDON_DIALOG_CLASSES: SweetAlertCustomClass = {
 }
 
 export const ABANDON_DIALOG_ICON_COLOR = 'var(--color-error-border)'
+
+export const GAME_CARD_CLASSES =
+  'rounded-3xl border-2 border-border-strong bg-surface p-4 shadow-sm sm:p-6'
+
+export const STAT_LABEL_TONE_CLASSES: Record<TileTone, string> = {
+  neutral: 'text-muted',
+  primary: 'text-primary-foreground',
+}
 
 export const CHAIN_WORD_CLASSES = {
   newest: 'border-primary',

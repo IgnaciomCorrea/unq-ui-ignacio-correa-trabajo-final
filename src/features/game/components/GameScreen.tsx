@@ -23,6 +23,10 @@ export function GameScreen({
   const wordInputRef = useFocusOnMount<HTMLInputElement>()
   const abandonGame = useAbandonGame(isPlaying, onExit, wordInputRef)
 
+  function focusWordInput() {
+    wordInputRef.current?.focus()
+  }
+
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
       <h1 className="sr-only">
@@ -63,7 +67,11 @@ export function GameScreen({
           </Button>
         )}
       </section>
-      <WordChain words={game.chain} />
+      <WordChain
+        words={game.chain}
+        isOver={isOver}
+        onFullChainToggle={focusWordInput}
+      />
     </main>
   )
 }

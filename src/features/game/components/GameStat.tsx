@@ -1,10 +1,18 @@
+import { TILE_TONE_CLASSES } from '../../../shared/constants.ts'
+import { STAT_LABEL_TONE_CLASSES } from '../constants.ts'
 import type { GameStatProps } from '../interfaces.ts'
 
-export function GameStat({ label, value, children }: GameStatProps) {
+export function GameStat({ label, value, tone, children }: GameStatProps) {
   return (
-    <div className="relative rounded-2xl border border-border bg-surface px-4 py-2 text-center">
-      <dt className="text-xs font-semibold uppercase text-muted">{label}</dt>
-      <dd className="text-2xl font-bold tabular-nums">
+    <div
+      className={`relative min-w-24 rounded-2xl border-2 px-4 py-2 text-center text-3xl ${TILE_TONE_CLASSES[tone]}`}
+    >
+      <dt
+        className={`text-xs font-semibold uppercase ${STAT_LABEL_TONE_CLASSES[tone]}`}
+      >
+        {label}
+      </dt>
+      <dd className="font-bold tabular-nums">
         {value}
         {children}
       </dd>

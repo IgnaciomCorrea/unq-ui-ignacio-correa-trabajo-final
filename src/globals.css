@@ -16,6 +16,7 @@
   --color-primary-foreground: #ffffff;
   --color-primary-text: #b01c2e;
   --color-ring: var(--color-primary-text);
+  --color-ghost-hover: #ede7de;
 
   --color-error: #9a3412;
   --color-error-surface: #fff7ed;
@@ -194,6 +195,7 @@
     color-scheme: light dark;
 
     --edge-depth: 0.25rem;
+    --hover-lift: 0.125rem;
     --tile-edge-depth: 0.12em;
 
     --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -240,6 +242,7 @@
       --color-border-strong: #57534e;
       --color-primary-hover: #c62a3d;
       --color-primary-text: #f47c8a;
+      --color-ghost-hover: #34302d;
       --color-error: #fdba74;
       --color-error-surface: #431407;
       --color-error-border: #fb923c;
