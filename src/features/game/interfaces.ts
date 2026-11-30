@@ -5,6 +5,7 @@ import type {
   ReactNode,
   RefObject,
 } from 'react'
+import type { AchievementsState } from '../achievements/interfaces.ts'
 import type { TileTone } from '../../shared/types.ts'
 import type {
   GameResult,
@@ -84,6 +85,7 @@ export interface WordFormState {
 export interface GameScreenProps {
   playerName: string
   leaderboardEntries: readonly LeaderboardEntry[]
+  achievements: AchievementsState
   onGameOver: (result: GameResult) => void
   onExit: () => void
   onPlayAgain: () => void

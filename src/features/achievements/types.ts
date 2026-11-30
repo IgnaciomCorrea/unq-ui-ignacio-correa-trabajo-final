@@ -1,0 +1,15 @@
+export type AchievementId =
+  | 'all-vowels'
+  | 'alphabet-first-half'
+  | 'alphabet-three-quarters'
+  | 'score-50'
+  | 'score-100'
+  | 'score-200'
+  | 'long-word'
+  | 'very-long-word'
+  | 'short-word'
+  | 'chain-10'
+  | 'chain-20'
+  | 'palindrome'
+
+export type AchievementCategory = 'letters' | 'score' | 'words' | 'chain'

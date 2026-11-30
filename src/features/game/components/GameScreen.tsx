@@ -1,7 +1,9 @@
+import { useEffect, useEffectEvent, useRef } from 'react'
 import { BackHomeButton } from '../../../shared/components/BackHomeButton.tsx'
 import { Button } from '../../../shared/components/Button.tsx'
 import { PlayIcon } from '../../../shared/components/PlayIcon.tsx'
 import { useFocusOnMount } from '../../../shared/hooks/useFocusOnMount.ts'
+import { AchievementToast } from '../../achievements/components/AchievementToast.tsx'
 import { useGameRanking } from '../../leaderboard/hooks/useGameRanking.ts'
 import { useAbandonGame } from '../hooks/useAbandonGame.ts'
 import { useGame } from '../hooks/useGame.ts'
@@ -17,6 +19,7 @@ import { WordForm } from './WordForm.tsx'
 export function GameScreen({
   playerName,
   leaderboardEntries,
+  achievements,
   onGameOver,
   onExit,
   onPlayAgain,
@@ -32,6 +35,36 @@ export function GameScreen({
     leaderboardEntries,
     onGameOver,
   })
+
+  const prevChainLengthRef = useRef(0)
+
+  const handleWordAccepted = useEffectEvent(
+    (chain: readonly string[], score: number) => {
+      achievements.acknowledgeUnlocks()
+      const justPlayed = chain[chain.length - 1]
+      achievements.checkGameEvent(
+        { chain, score, justPlayed },
+        { playerName, score, wordCount: chain.length },
+      )
+    },
+  )
+
+  useEffect(() => {
+    if (game.chain.length > prevChainLengthRef.current) {
+      prevChainLengthRef.current = game.chain.length
+      handleWordAccepted(game.chain, game.score)
+    }
+  }, [game.chain])
+
+  const handleGameOver = useEffectEvent(() => {
+    achievements.acknowledgeUnlocks()
+  })
+
+  useEffect(() => {
+    if (isOver) {
+      handleGameOver()
+    }
+  }, [isOver])
 
   function focusWordInput() {
     wordInputRef.current?.focus()
@@ -89,6 +122,7 @@ export function GameScreen({
         isOver={isOver}
         onFullChainToggle={focusWordInput}
       />
+      <AchievementToast justUnlocked={achievements.justUnlocked} />
     </main>
   )
 }

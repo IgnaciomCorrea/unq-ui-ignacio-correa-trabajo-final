@@ -1,4 +1,4 @@
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost'
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'trophy'
 
 export type ButtonSize = 'compact' | 'regular' | 'large'
 

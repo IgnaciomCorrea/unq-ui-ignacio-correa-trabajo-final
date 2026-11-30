@@ -12,5 +12,6 @@ export function useScreenNavigation(): ScreenNavigation {
     showRules: () => setScreen('rules'),
     showPlayerName: () => setScreen('playerName'),
     showGame: () => setScreen('game'),
+    showAchievements: () => setScreen('achievements'),
   }
 }

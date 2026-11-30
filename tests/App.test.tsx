@@ -139,7 +139,7 @@ describe('App', () => {
     const user = await renderApp()
 
     await user.click(
-      screen.getByRole('button', { name: '¿Primera vez jugando?' }),
+      screen.getByRole('button', { name: '¿Cómo se juega?' }),
     )
     const rules = screen.getByRole('region', { name: 'Reglas del juego' })
 

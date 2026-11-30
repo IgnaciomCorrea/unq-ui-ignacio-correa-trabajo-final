@@ -13,6 +13,7 @@ const ENTRIES: LeaderboardEntry[] = [
 function renderHomeScreen() {
   const onStartGame = vi.fn()
   const onShowRules = vi.fn()
+  const onShowAchievements = vi.fn()
   const user = userEvent.setup()
 
   render(
@@ -20,10 +21,11 @@ function renderHomeScreen() {
       leaderboardEntries={ENTRIES}
       onStartGame={onStartGame}
       onShowRules={onShowRules}
+      onShowAchievements={onShowAchievements}
     />,
   )
 
-  return { user, onStartGame, onShowRules }
+  return { user, onStartGame, onShowRules, onShowAchievements }
 }
 
 function getLeaderboardSlots(): HTMLElement[] {
@@ -82,7 +84,7 @@ describe('HomeScreen', () => {
 
     await user.click(screen.getByRole('button', { name: 'Iniciar juego' }))
     await user.click(
-      screen.getByRole('button', { name: '¿Primera vez jugando?' }),
+      screen.getByRole('button', { name: '¿Cómo se juega?' }),
     )
 
     expect(onStartGame).toHaveBeenCalledOnce()

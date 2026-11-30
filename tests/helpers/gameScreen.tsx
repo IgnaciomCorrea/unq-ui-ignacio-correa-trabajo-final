@@ -3,8 +3,18 @@ import userEvent, { type UserEvent } from '@testing-library/user-event'
 import { vi } from 'vitest'
 import { MS_PER_SECOND } from '../../src/features/game/constants.ts'
 import { EXAMPLE_ENTRIES } from '../../src/features/leaderboard/constants.ts'
+import type { AchievementsState } from '../../src/features/achievements/interfaces.ts'
 import type { LeaderboardEntry } from '../../src/features/leaderboard/interfaces.ts'
 import type { RenderedGameScreen } from './interfaces.ts'
+
+function makeAchievementsMock(): AchievementsState {
+  return {
+    achievements: [],
+    justUnlocked: [],
+    checkGameEvent: vi.fn(),
+    acknowledgeUnlocks: vi.fn(),
+  }
+}
 
 export async function renderGameScreen(
   playerName = 'Nacho',
@@ -23,6 +33,7 @@ export async function renderGameScreen(
     <GameScreen
       playerName={playerName}
       leaderboardEntries={leaderboardEntries}
+      achievements={makeAchievementsMock()}
       onGameOver={onGameOver}
       onExit={onExit}
       onPlayAgain={onPlayAgain}

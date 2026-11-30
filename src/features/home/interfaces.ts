@@ -24,6 +24,7 @@ export interface HomeScreenProps {
   leaderboardEntries: LeaderboardEntry[]
   onStartGame: () => void
   onShowRules: () => void
+  onShowAchievements: () => void
 }
 
 export interface GameTitleProps {

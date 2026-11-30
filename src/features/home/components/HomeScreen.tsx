@@ -1,4 +1,5 @@
 import { Button } from '../../../shared/components/Button.tsx'
+import { CrownIcon } from '../../../shared/components/CrownIcon.tsx'
 import { useFocusOnMount } from '../../../shared/hooks/useFocusOnMount.ts'
 import { Leaderboard } from '../../leaderboard/components/Leaderboard.tsx'
 import type { HomeScreenProps } from '../interfaces.ts'
@@ -8,6 +9,7 @@ export function HomeScreen({
   leaderboardEntries,
   onStartGame,
   onShowRules,
+  onShowAchievements,
 }: HomeScreenProps) {
   const titleRef = useFocusOnMount<HTMLHeadingElement>()
 
@@ -19,7 +21,11 @@ export function HomeScreen({
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <Button onClick={onStartGame}>Iniciar juego</Button>
             <Button variant="secondary" onClick={onShowRules}>
-              ¿Primera vez jugando?
+              ¿Cómo se juega?
+            </Button>
+            <Button variant="trophy" onClick={onShowAchievements}>
+              <CrownIcon />
+              Logros
             </Button>
           </div>
         </div>

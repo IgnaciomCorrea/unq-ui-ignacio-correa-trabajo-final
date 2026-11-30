@@ -6,4 +6,5 @@ export interface ScreenNavigation {
   showRules: () => void
   showPlayerName: () => void
   showGame: () => void
+  showAchievements: () => void
 }

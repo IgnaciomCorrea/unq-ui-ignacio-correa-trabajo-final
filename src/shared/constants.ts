@@ -44,6 +44,7 @@ export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary: `bg-primary text-primary-foreground edge-primary hover:bg-primary-hover ${PRESSABLE_CLASSES}`,
   secondary: `border-2 border-border-strong bg-surface text-primary-text edge-neutral hover:border-primary hover:bg-surface-hover ${PRESSABLE_CLASSES}`,
   ghost: 'text-muted hover:bg-ghost-hover hover:text-foreground',
+  trophy: `bg-trophy text-trophy-foreground edge-trophy hover:bg-trophy-hover ${PRESSABLE_CLASSES}`,
 }
 
 export const TEXT_INPUT_CLASSES =
@@ -69,6 +70,8 @@ export const CHEVRON_PATHS: Record<ChevronDirection, string> = {
 }
 
 export const PLAY_PATH = 'M8 5.5v13l10-6.5z'
+
+export const CROWN_PATH = 'M3 20 L3 8 L8 13 L12 4 L16 13 L21 8 L21 20 Z'
 
 export const ALERT_PATH = 'M12 8v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z'
 

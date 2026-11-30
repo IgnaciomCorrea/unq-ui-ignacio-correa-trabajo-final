@@ -36,6 +36,11 @@
   --color-medal-silver-dark: #4b5563;
   --color-medal-bronze: #e3a36f;
   --color-medal-bronze-dark: #5c2f0c;
+
+  --color-trophy: #c9950a;
+  --color-trophy-hover: #b07f08;
+  --color-trophy-edge: #7a5c06;
+  --color-trophy-foreground: #1c1917;
 }
 
 @theme inline {
@@ -114,6 +119,15 @@
   --animate-timer-pulse: timer-pulse var(--timer-pulse-duration) ease-in-out
     infinite;
 
+  --animate-toast-in: toast-in var(--toast-in-duration) var(--ease-bounce) both;
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+
   @keyframes input-shake {
     0%,
     100% {
@@ -182,6 +196,10 @@
   box-shadow: 0 var(--edge-depth) 0 0 var(--color-border-strong);
 }
 
+@utility edge-trophy {
+  box-shadow: 0 var(--edge-depth) 0 0 var(--color-trophy-edge);
+}
+
 @utility tile-edge-primary {
   box-shadow: 0 var(--tile-edge-depth) 0 0 var(--color-primary-edge);
 }
@@ -229,10 +247,14 @@
     --timer-pulse-duration: 1000ms;
     --timer-pulse-scale: 1.08;
     --timer-pulse-opacity: 0.6;
+
+    --toast-in-duration: 350ms;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
+      --color-trophy: #d4a40d;
+      --color-trophy-hover: #bfa30c;
       --color-background: #1c1917;
       --color-surface: #292524;
       --color-surface-hover: #393432;
