@@ -1,14 +1,14 @@
 import type { AchievementDefinition, CheckContext } from './interfaces.ts'
 import type { AchievementId } from './types.ts'
 
-export function normalizeWord(word: string): string {
+export function stripAccents(word: string): string {
   return word.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 }
 
 export function getLettersUsed(chain: readonly string[]): Set<string> {
   const letters = new Set<string>()
   for (const word of chain) {
-    for (const char of normalizeWord(word)) {
+    for (const char of stripAccents(word)) {
       if (char >= 'a' && char <= 'z') {
         letters.add(char)
       }
@@ -26,7 +26,7 @@ export function hasAllLetters(
 }
 
 export function isPalindrome(word: string): boolean {
-  const normalized = normalizeWord(word)
+  const normalized = stripAccents(word)
   if (normalized.length < 3) return false
   return normalized === [...normalized].reverse().join('')
 }

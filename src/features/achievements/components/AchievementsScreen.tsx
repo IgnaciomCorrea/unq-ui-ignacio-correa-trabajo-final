@@ -1,4 +1,5 @@
 import { BackHomeButton } from '../../../shared/components/BackHomeButton.tsx'
+import { PROGRAMMATIC_FOCUS_TAB_INDEX } from '../../../shared/constants.ts'
 import { useFocusOnMount } from '../../../shared/hooks/useFocusOnMount.ts'
 import { ACHIEVEMENT_DEFINITIONS } from '../constants.ts'
 import type { AchievementsScreenProps } from '../interfaces.ts'
@@ -19,7 +20,7 @@ export function AchievementsScreen({
       <div>
         <h1
           ref={headingRef}
-          tabIndex={-1}
+          tabIndex={PROGRAMMATIC_FOCUS_TAB_INDEX}
           className="text-3xl font-bold text-foreground outline-none sm:text-4xl"
         >
           Logros

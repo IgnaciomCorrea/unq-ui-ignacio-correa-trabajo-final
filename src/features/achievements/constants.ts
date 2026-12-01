@@ -1,5 +1,5 @@
 import type { AchievementDefinition } from './interfaces.ts'
-import { hasAllLetters, isPalindrome, normalizeWord } from './utils.ts'
+import { hasAllLetters, isPalindrome, stripAccents } from './utils.ts'
 
 const VOWELS: readonly string[] = ['a', 'e', 'i', 'o', 'u']
 
@@ -76,7 +76,7 @@ export const ACHIEVEMENT_DEFINITIONS: readonly AchievementDefinition[] = [
     description: `Usaste una palabra de ${LONG_WORD_MIN_LENGTH} letras o más.`,
     category: 'words',
     icon: '📏',
-    check: ({ justPlayed }) => normalizeWord(justPlayed).length >= LONG_WORD_MIN_LENGTH,
+    check: ({ justPlayed }) => stripAccents(justPlayed).length >= LONG_WORD_MIN_LENGTH,
   },
   {
     id: 'very-long-word',
@@ -84,7 +84,7 @@ export const ACHIEVEMENT_DEFINITIONS: readonly AchievementDefinition[] = [
     description: `Usaste una palabra de ${VERY_LONG_WORD_MIN_LENGTH} letras o más.`,
     category: 'words',
     icon: '📐',
-    check: ({ justPlayed }) => normalizeWord(justPlayed).length >= VERY_LONG_WORD_MIN_LENGTH,
+    check: ({ justPlayed }) => stripAccents(justPlayed).length >= VERY_LONG_WORD_MIN_LENGTH,
   },
   {
     id: 'short-word',
@@ -93,7 +93,7 @@ export const ACHIEVEMENT_DEFINITIONS: readonly AchievementDefinition[] = [
     category: 'words',
     icon: '⚡',
     check: ({ justPlayed }) =>
-      normalizeWord(justPlayed).length === SHORT_WORD_EXACT_LENGTH,
+      stripAccents(justPlayed).length === SHORT_WORD_EXACT_LENGTH,
   },
   {
     id: 'chain-10',
